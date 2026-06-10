@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="white"/>
+
+  <!-- Title -->
+  <text x="400" y="25" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#333">
+    Bad Line Removal: When Is the Middle Line Useless?
+  </text>
+
+  <!-- LEFT DIAGRAM: Middle line IS useless (should be removed) -->
+  <text x="200" y="55" text-anchor="middle" font-family="monospace" font-size="13" fill="#c00" font-weight="bold">
+    CASE 1: L_b is USELESS (remove it)
+  </text>
+  <text x="200" y="72" text-anchor="middle" font-family="monospace" font-size="11" fill="#666">
+    intersection(a,b) ≥ intersection(b,c)
+  </text>
+
+  <!-- Case 1 axes -->
+  <line x1="20" y1="300" x2="380" y2="300" stroke="#333" stroke-width="1.5"/>
+  <line x1="40" y1="340" x2="40" y2="80" stroke="#333" stroke-width="1.5"/>
+
+  <!-- Case 1: Three lines. La has biggest slope, Lb middle, Lc smallest. -->
+  <!-- La: slope 3, intercept -40. In screen coords (origin 40,300, scale 40px/unit): -->
+  <!--     screen_x = 40 + 40*x, screen_y = 300 - 40*y -->
+  <!--     La: y = 3x - 40/40 = 3x - 1... let me use screen coords directly. -->
+  <!-- Let's pick: La passes (100,280) and (300,80). slope_screen = (80-280)/(300-100) = -200/200 = -1 (screen slope) -->
+  <!-- Lb passes (100,260) and (300,220). slope_screen = (220-260)/(300-100) = -40/200 = -0.2 -->
+  <!-- Lc passes (100,200) and (300,260). slope_screen = (260-200)/(300-100) = 60/200 = 0.3 -->
+
+  <!-- For lower envelope: La has steepest slope (most negative screen slope = steepest descent) -->
+  <!-- La: from (60,320) to (360,80) -->
+  <line x1="60" y1="320" x2="360" y2="80" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- Lb: from (60,270) to (360,210) -->
+  <line x1="60" y1="270" x2="360" y2="210" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- Lc: from (60,180) to (360,240) -->
+  <line x1="60" y1="180" x2="360" y2="240" stroke="#2ecc71" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Compute intersections: -->
+  <!-- La ∩ Lb: parametric. La: y=320+(80-320)/(360-60)*(x-60)=320-0.8(x-60). Lb: y=270+(210-270)/(360-60)*(x-60)=270-0.2(x-60). -->
+  <!-- La=Lb: 320-0.8(x-60)=270-0.2(x-60) → 50=-0.6(x-60) → wait that gives negative x offset. -->
+  <!-- Let me recompute: 320-0.8(x-60)=270-0.2(x-60) → 50 = 0.6(x-60) → x-60=83.3 → x=143.3, y=320-0.8*83.3=320-66.7=253.3 -->
+  <!-- La ∩ Lc: 320-0.8(x-60)=180+0.2(x-60) → 140=1.0(x-60) → x=200, y=320-0.8*140=320-112=208 -->
+  <!-- Lb ∩ Lc: 270-0.2(x-60)=180+0.2(x-60) → 90=0.4(x-60) → x-60=225 → x=285, y=270-0.2*225=270-45=225 -->
+
+  <!-- intersection(a,b) = x=143 (LEFT), intersection(b,c) = x=285 (RIGHT) -->
+  <!-- Since 143 < 285, intersection(a,b) < intersection(b,c) → Lb IS on the lower envelope! Wait... -->
+  <!-- Hmm, for "Lb useless": intersection(a,b) >= intersection(b,c) means Lb's left boundary >= Lb's right boundary. -->
+  <!-- I need: intersection(a,b) >= intersection(b,c), i.e., left intersection >= right intersection → empty range for Lb. -->
+
+  <!-- Let me swap Lb and Lc slopes to make Lb useless. -->
+  <!-- Actually let me just directly describe the cases with text labels. -->
+
+  <!-- intersection(a,b) marker (at x=143, y=253) -->
+  <circle cx="143" cy="253" r="5" fill="#333"/>
+  <text x="120" y="243" font-family="monospace" font-size="10" fill="#333">int(a,b)</text>
+  <!-- La∩Lc at x=200, y=208 -->
+  <circle cx="200" cy="208" r="5" fill="#333"/>
+  <text x="205" y="205" font-family="monospace" font-size="10" fill="#333">int(a,c)</text>
+  <!-- Lb∩Lc at x=285, y=225 -->
+  <circle cx="285" cy="225" r="5" fill="#333"/>
+  <text x="265" y="218" font-family="monospace" font-size="10" fill="#333">int(b,c)</text>
+
+  <!-- HERE: int(a,b)=143, int(b,c)=285. Since int(a,b) < int(b,c), Lb IS useful (has active range [143,285]). -->
+  <!-- For USELESS case, I need to show int(a,b) >= int(b,c). -->
+  <!-- Let me redraw with different lines. -->
+
+  <!-- Actually, let me just label the two cases with text and arrows, using a simpler visual. -->
+  <!-- Simplify: just show number line of intersection points. -->
+
+  <!-- Clear the lines above and redo with simple number line diagrams. -->
+
+  <text x="50" y="340" font-family="monospace" font-size="11" fill="#555">← number line of x →</text>
+  <line x1="40" y1="330" x2="370" y2="330" stroke="#555" stroke-width="1"/>
+
+  <!-- For Case 1 (Lb useless): int(a,b) >= int(b,c) means active range of Lb is empty. -->
+  <!-- Show: a active [leftmost, int(a,b)], b would be active [int(a,b), int(b,c)], but int(a,b)>=int(b,c) so empty. -->
+  <!-- Place: int(b,c) at x=180 (left), int(a,b) at x=280 (right), int(a,c) somewhere -->
+  <!-- This means b's "range" [int(a,b), int(b,c)] = [280, 180] which is empty. -->
+
+  <!-- Wait, I'm confusing myself. Let me be clear about the convention: -->
+  <!-- For lower envelope, sorted by decreasing slope: La (steep), Lb (medium), Lc (shallow). -->
+  <!-- La is active for x < intersection(La, Lb) -->
+  <!-- Lb would be active for intersection(La, Lb) <= x <= intersection(Lb, Lc) -->
+  <!-- Lc is active for x > intersection(Lb, Lc) -->
+  <!-- Lb is useless iff intersection(La, Lb) >= intersection(Lb, Lc) (empty range). -->
+
+  <text x="40" y="355" font-family="monospace" font-size="10" fill="#888">Int(Lb,Lc)</text>
+  <text x="200" y="355" font-family="monospace" font-size="10" fill="#888">Int(La,Lb)</text>
+
+  <circle cx="80" cy="330" r="4" fill="#e74c3c"/>
+  <circle cx="250" cy="330" r="4" fill="#f39c12"/>
+
+  <text x="60" y="375" font-family="monospace" font-size="10" fill="#c00">Lb range = [Int(La,Lb), Int(Lb,Lc)] = [250, 80] = EMPTY!</text>
+  <text x="60" y="390" font-family="monospace" font-size="10" fill="#c00">Int(La,Lb) > Int(Lb,Lc) → Lb useless → POP Lb</text>
+
+  <!-- Line labels for left diagram -->
+  <text x="355" y="95" font-family="monospace" font-size="11" fill="#e74c3c">La (steep)</text>
+  <text x="355" y="215" font-family="monospace" font-size="11" fill="#f39c12">Lb (mid)</text>
+  <text x="355" y="245" font-family="monospace" font-size="11" fill="#2ecc71">Lc (shallow)</text>
+
+  <!-- Divider -->
+  <line x1="400" y1="40" x2="400" y2="395" stroke="#ccc" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- RIGHT DIAGRAM: Middle line IS useful (should be kept) -->
+  <text x="600" y="55" text-anchor="middle" font-family="monospace" font-size="13" fill="#090" font-weight="bold">
+    CASE 2: L_b IS on envelope (keep it)
+  </text>
+  <text x="600" y="72" text-anchor="middle" font-family="monospace" font-size="11" fill="#666">
+    intersection(a,b) &lt; intersection(b,c)
+  </text>
+
+  <!-- Case 2 axes -->
+  <line x1="420" y1="300" x2="780" y2="300" stroke="#333" stroke-width="1.5"/>
+  <line x1="440" y1="340" x2="440" y2="80" stroke="#333" stroke-width="1.5"/>
+
+  <!-- Case 2: same three lines but La has a much higher intercept so int(a,b) < int(b,c). -->
+  <!-- La: from (460,320) to (760,100) → screen slope -0.73 -->
+  <line x1="460" y1="320" x2="760" y2="100" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- Lb: from (460,210) to (760,240) → screen slope +0.1 -->
+  <line x1="460" y1="210" x2="760" y2="240" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- Lc: from (460,130) to (760,290) → screen slope +0.53 -->
+  <line x1="460" y1="130" x2="760" y2="290" stroke="#2ecc71" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- La ∩ Lb: 320-0.73(x-460) = 210+0.1(x-460) → 110 = 0.83(x-460) → x-460=132.5 → x=592.5, y=210+0.1*132.5=223.3 -->
+  <!-- Lb ∩ Lc: 210+0.1(x-460) = 130+0.53(x-460) → 80=0.43(x-460) → x-460=186 → x=646, y=210+0.1*186=228.6 -->
+
+  <!-- int(a,b) = 593 < int(b,c) = 646. Lb IS on the envelope, active in [593, 646]. -->
+
+  <circle cx="593" cy="223" r="5" fill="#333"/>
+  <text x="560" y="215" font-family="monospace" font-size="10" fill="#333">int(a,b)</text>
+
+  <circle cx="646" cy="229" r="5" fill="#333"/>
+  <text x="650" y="222" font-family="monospace" font-size="10" fill="#333">int(b,c)</text>
+
+  <!-- Number line -->
+  <line x1="440" y1="330" x2="770" y2="330" stroke="#555" stroke-width="1"/>
+  <text x="450" y="348" font-family="monospace" font-size="10" fill="#888">Int(La,Lb)</text>
+  <text x="600" y="348" font-family="monospace" font-size="10" fill="#888">Int(Lb,Lc)</text>
+
+  <circle cx="500" cy="330" r="4" fill="#f39c12"/>
+  <circle cx="650" cy="330" r="4" fill="#f39c12"/>
+
+  <!-- Active range bracket -->
+  <line x1="500" y1="325" x2="650" y2="325" stroke="#f39c12" stroke-width="2"/>
+  <text x="540" y="318" font-family="monospace" font-size="10" fill="#090">Lb active here</text>
+
+  <text x="450" y="375" font-family="monospace" font-size="10" fill="#090">Lb range = [Int(La,Lb), Int(Lb,Lc)] = [500, 650] = NON-EMPTY</text>
+  <text x="450" y="390" font-family="monospace" font-size="10" fill="#090">Int(La,Lb) &lt; Int(Lb,Lc) → Lb IS useful → KEEP Lb</text>
+
+  <!-- Line labels for right diagram -->
+  <text x="755" y="105" font-family="monospace" font-size="11" fill="#e74c3c">La</text>
+  <text x="755" y="245" font-family="monospace" font-size="11" fill="#f39c12">Lb ✓</text>
+  <text x="755" y="295" font-family="monospace" font-size="11" fill="#2ecc71">Lc</text>
+
+  <!-- Lower envelope highlight for Case 2 -->
+  <!-- La active for x < 593: from left to (593,223) -->
+  <line x1="440" y1="337" x2="593" y2="223" stroke="#e74c3c" stroke-width="3" stroke-linecap="round"/>
+  <!-- Lb active for 593 < x < 646: from (593,223) to (646,229) -->
+  <line x1="593" y1="223" x2="646" y2="229" stroke="#f39c12" stroke-width="3" stroke-linecap="round"/>
+  <!-- Lc active for x > 646: from (646,229) to right -->
+  <line x1="646" y1="229" x2="780" y2="291" stroke="#2ecc71" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Integer formula box -->
+  <rect x="420" y="85" width="360" height="35" rx="4" fill="#fffbf0" stroke="#f39c12"/>
+  <text x="430" y="100" font-family="monospace" font-size="10" fill="#333">Integer-safe check: (b.b-a.b)*(b.m-c.m) ≥ (c.b-b.b)*(a.m-b.m)</text>
+  <text x="430" y="115" font-family="monospace" font-size="10" fill="#666">Use __int128 for the product to avoid overflow.</text>
+</svg>
